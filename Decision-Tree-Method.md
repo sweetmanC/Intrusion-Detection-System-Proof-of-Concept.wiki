@@ -8,7 +8,7 @@ As the decision tree is made up of only normal system traces, the algorithm can 
 
 The decision tree of normal system calls would look similar to the following:
 
-![https://raw.githubusercontent.com/sweetmanC/Intrusion-Detection-System-Proof-of-Concept/master/wiki/treemap1.png](treemap1)
+![TreeMap1](https://raw.githubusercontent.com/sweetmanC/Intrusion-Detection-System-Proof-of-Concept/master/wiki/treemap1.png)
 
 Once the decision tree is created, the checking of system traces against it is very simple. The sample trace is broken down into the sequence of system calls as ordered in the file, and then the decision tree is traversed. It checks the system call against the current node, if the system call exists, it continues onto the child nodes utilising the next system calls. If at any stage it is determined that a system call does not exist at a given branch/node level, the IDS ceases the check and flags the sample trace as an attack. If the sample trace runs out of system calls before reaching a leaf node, it returns a normal value, and if reaches a leaf node before completing the sample trace it also returns as normal.
 
@@ -16,10 +16,10 @@ A limitation to this method is its very strict nature. If there is any variation
 
 A further limitation is that this algorithm does not conduct any post or pre-pruning. This loss costs the algorithm some computational performance, and if the sample sizes were significantly larger, would need to be implemented to increase performance. If attack traces were included and flagged within the decision tree (figure 2), it would enable for easier post-pruning and for the calculation of approximations in order to predict the final likelihood outcomes.
 
-![https://raw.githubusercontent.com/sweetmanC/Intrusion-Detection-System-Proof-of-Concept/master/wiki/treemap2.png](treemap2)
+![TreeMap2](https://raw.githubusercontent.com/sweetmanC/Intrusion-Detection-System-Proof-of-Concept/master/wiki/treemap2.png)
 
 This post-pruning would reduce the resource footprint of the decision tree and quicken decisions that are made when traversing the tree with sample traces.
 
-![https://raw.githubusercontent.com/sweetmanC/Intrusion-Detection-System-Proof-of-Concept/master/wiki/treemap3.png](treemap3)
+![TreeMap3](https://raw.githubusercontent.com/sweetmanC/Intrusion-Detection-System-Proof-of-Concept/master/wiki/treemap3.png)
 
 ##Pseudo Code 
