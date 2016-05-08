@@ -115,7 +115,7 @@ To factor the variations in average system load, the algorithm was automatically
 |1600|0.424444167613983|0.525393528814829|
 
 
-The above table highlights that this algorithm is far more efficient at the 100 training sample trace, and its efficiency remains linear with list growth. Additional profiling can determine the performance of the algorithm, including the use of the cProfile built-in profiler within Python. The results of profiling are as follows:
+The above table highlights that this algorithm is far more efficient at the 100 training sample trace, and its efficiency remains linear with list growth. Additional profiling can determine the performance of the algorithm, including the use of the `cProfile` built-in profiler within Python. The results of profiling are as follows:
 
 ```
          41836 function calls in 0.974 seconds
@@ -143,4 +143,44 @@ The above table highlights that this algorithm is far more efficient at the 100 
        12    0.000    0.000    0.000    0.000 {len}
     18906    0.111    0.000    0.111    0.000 {method 'append' of 'list' objects}
     17059    0.247    0.000    0.247    0.000 {method 'count' of 'list' objects}
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+        2    0.000    0.000    0.000    0.000 {method 'endswith' of 'str' objects}
+      235    0.032    0.000    0.032    0.000 {method 'index' of 'list' objects}
+        2    0.000    0.000    0.000    0.000 {method 'join' of 'str' objects}
+     1835    0.060    0.000    0.060    0.000 {method 'readline' of 'file' objects}
+        2    0.000    0.000    0.000    0.000 {method 'rfind' of 'str' objects}
+        2    0.000    0.000    0.000    0.000 {method 'rstrip' of 'str' objects}
+       12    0.002    0.000    0.002    0.000 {method 'sort' of 'list' objects}
+     1837    0.060    0.000    0.060    0.000 {method 'split' of 'str' objects}
+        8    0.000    0.000    0.000    0.000 {method 'startswith' of 'str' objects}
+     1835    0.048    0.000    0.048    0.000 {open}
+        2    0.000    0.000    0.000    0.000 {posix.getcwd}
+       12    0.003    0.000    0.003    0.000 {posix.listdir}
+       12    0.001    0.000    0.001    0.000 {posix.stat}
+        2    0.000    0.000    0.000    0.000 {sys._getframe}
+        2    0.000    0.000    0.000    0.000 {time.time}
 ```
+
+This profiling highlights that the algorithm itself is very efficient with the biggest consumer of execution time as the counting of system calls. 
+The algorithm output is as follows:
+
+```
+Attack vector found in 1-1-ffb at 80.0 %
+Attack vector found in 1-1-format at 90.0 %
+Attack vector found in 2-2-ipsweep at 36.8421052632 %
+Attack vector found in 2-5-ftpwrite at 67.7419354839 %
+Attack vector found in 3-1-ffb at 62.962962963 %
+Attack vector found in 3-3-ftpwrite at 64.2857142857 %
+Attack vector found in 3-4-warez at 50.0 %
+Attack vector found in 3-5-warezmaster at 63.6363636364 %
+Attack vector found in 4-1-warezclient at 80.0 %
+Attack vector found in 4-2-spy at 74.1935483871 %
+```
+
+Furthermore, by importing the resource class, the memory usage of the script can be determined at any time. Twice within the algorithm the memory usage was recorded, once after the generation of the training clusters and after the completion of the script. The memory usage is average and is as follows:
+```
+	After Decision Tree Generation – 12568 KB
+	After Testing Attack Traces – 12568 KB
+```
+Note: When the original algorithm for method two was implemented, the duplicate system calls were individually removed from the list, which significantly burdened execution time. With 1600 list items, the average execution time was 29 seconds. Through the use of `cProfile`, the algorithm was adjusted with a significant performance increase.
+
